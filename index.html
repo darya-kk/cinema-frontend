@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRAME — Кінематографічна бібліотека</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a href="#" class="brand" id="home-link">
+        <span class="brand-frame-icon" aria-hidden="true"></span>
+        <span>FRAME</span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Навігація">
+        <button type="button" class="nav-pill active" data-view="all">Каталог</button>
+        <button type="button" class="nav-pill" data-view="saved">Мій список</button>
+      </nav>
+
+      <div class="stats-chip" id="saved-counter">У списку: 0</div>
+    </header>
+
+    <section class="hero" aria-label="Рекомендація дня">
+      <div>
+        <span class="hero-tag">Editorial Cinema Library</span>
+        <h1>A little magic in every frame.</h1>
+        <p>Затишна добірка фільмів і серіалів у спокійній палітрі кіножурналу. Обирайте стрічку за жанром, режисером або дозвольте випадку підказати вечірній перегляд.</p>
+        <div class="hero-actions">
+          <button type="button" id="random-btn" class="btn btn-primary">Не знаю, що подивитися</button>
+          <button type="button" id="focus-search-btn" class="btn btn-secondary">Шукати в каталозі</button>
+        </div>
+      </div>
+
+      <aside class="spotlight-card" id="spotlight-box">
+        <div class="spotlight-label">Кадр дня</div>
+        <h2 class="spotlight-title" id="spotlight-title">Завантаження...</h2>
+        <div class="spotlight-meta" id="spotlight-meta"></div>
+        <p class="spotlight-desc" id="spotlight-desc"></p>
+      </aside>
+    </section>
+
+    <section class="filters-bar" aria-label="Пошук та фільтри">
+      <form id="search-form" class="filters-grid" novalidate>
+        <div class="field">
+          <label for="movie-query">Назва або опис</label>
+          <input id="movie-query" type="text" placeholder="Наприклад: Сам удома..." />
+        </div>
+
+        <div class="field">
+          <label for="director-query">Режисер або ID</label>
+          <input id="director-query" type="text" placeholder="Ім'я режисера або ID..." />
+        </div>
+
+        <div class="field">
+          <label for="genre-select">Жанр</label>
+          <select id="genre-select">
+            <option value="">Усі жанри</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sort-select">Сортування</label>
+          <select id="sort-select">
+            <option value="default">За замовчуванням</option>
+            <option value="rating-desc">За рейтингом (вищий)</option>
+            <option value="year-desc">Спочатку новіші</option>
+            <option value="title-asc">За алфавітом (А–Я)</option>
+          </select>
+        </div>
+
+        <div class="hero-actions">
+          <button type="submit" class="btn btn-sage">Застосувати</button>
+          <button type="button" id="reset-btn" class="btn btn-secondary">Скинути</button>
+        </div>
+      </form>
+      <div id="validation-msg" class="validation-msg" role="alert"></div>
+    </section>
+
+    <section id="movies-container" class="catalog-grid">
+      <div class="empty-state">Завантаження каталогу...</div>
+    </section>
+  </div>
+
+  <div id="movie-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Закрити">×</button>
+      <h2 id="modal-title" class="modal-title"></h2>
+      <div id="modal-tags" class="modal-tags"></div>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div class="modal-actions">
+        <button type="button" id="modal-save-btn" class="btn btn-secondary">♡ До списку</button>
+        <button type="button" id="modal-done-btn" class="btn btn-primary">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
