@@ -350,3 +350,77 @@ resetBtnEl.addEventListener("click", () => {
 });
 
 initCatalog();
+
+
+function renderAuthUI() {
+  const user = typeof getCurrentUser === "function" ? getCurrentUser() : null;
+  const statusEl = document.getElementById("auth-status");
+  const loginForm = document.getElementById("login-form");
+  const regForm = document.getElementById("register-form");
+  const logoutBtn = document.getElementById("logout-btn");
+  const adminBox = document.getElementById("admin-controls");
+
+  if (!statusEl) return;
+
+  if (user) {
+    const roleLabel = typeof isAdmin === "function" && isAdmin() ? "admin" : (user.role || "user");
+    statusEl.textContent = `Увійшли як: ${user.username || user.email || "користувач"} (роль: ${roleLabel})`;
+    if (loginForm) loginForm.style.display = "none";
+    if (regForm) regForm.style.display = "none";
+    if (logoutBtn) logoutBtn.style.display = "inline-block";
+    if (adminBox) adminBox.style.display = typeof isAdmin === "function" && isAdmin() ? "block" : "none";
+  } else {
+    statusEl.textContent = "Ви не увійшли в акаунт (доступний лише перегляд)";
+    if (loginForm) loginForm.style.display = "block";
+    if (regForm) regForm.style.display = "block";
+    if (logoutBtn) logoutBtn.style.display = "none";
+    if (adminBox) adminBox.style.display = "none";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderAuthUI();
+
+  const loginForm = document.getElementById("login-form");
+  if (loginForm) {
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("login-username").value.trim();
+      const password = document.getElementById("login-password").value;
+      try {
+        await loginUser(username, password);
+        renderAuthUI();
+        if (typeof showToast === "function") showToast("Успішний вхід");
+      } catch (err) {
+        if (typeof showToast === "function") showToast("Помилка входу");
+      }
+    });
+  }
+
+  const regForm = document.getElementById("register-form");
+  if (regForm) {
+    regForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("reg-username").value.trim();
+      const email = document.getElementById("reg-email").value.trim();
+      const password = document.getElementById("reg-password").value;
+      try {
+        await registerUser({ username, email, password });
+        await loginUser(username, password);
+        renderAuthUI();
+        if (typeof showToast === "function") showToast("Акаунт створено");
+      } catch (err) {
+        if (typeof showToast === "function") showToast("Помилка реєстрації");
+      }
+    });
+  }
+
+  const logoutBtn = document.getElementById("logout-btn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", () => {
+      logout();
+      renderAuthUI();
+      if (typeof showToast === "function") showToast("Ви вийшли з акаунту");
+    });
+  }
+});

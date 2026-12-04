@@ -99,6 +99,32 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <section id="auth-panel" style="padding: 12px; margin: 12px 0; border: 1px solid #ccc; border-radius: 8px;">
+  <div id="auth-status">Ви не увійшли в акаунт</div>
+
+  <form id="login-form" style="margin-top: 8px;">
+    <strong>Вхід:</strong>
+    <input type="text" id="login-username" placeholder="Логін" required />
+    <input type="password" id="login-password" placeholder="Пароль" required />
+    <button type="submit">Увійти</button>
+  </form>
+
+  <form id="register-form" style="margin-top: 8px;">
+    <strong>Реєстрація:</strong>
+    <input type="text" id="reg-username" placeholder="Логін" required />
+    <input type="email" id="reg-email" placeholder="Email" />
+    <input type="password" id="reg-password" placeholder="Пароль" required />
+    <button type="submit">Зареєструватися</button>
+  </form>
+
+  <div id="admin-controls" style="display: none; margin-top: 8px;">
+    <span id="admin-badge">[Режим адміністратора]</span>
+  </div>
+
+  <button type="button" id="logout-btn" style="display: none; margin-top: 8px;">Вийти</button>
+</section>
+
+<script src="auth.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
